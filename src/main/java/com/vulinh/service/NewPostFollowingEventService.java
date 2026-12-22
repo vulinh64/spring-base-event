@@ -7,8 +7,8 @@ import com.vulinh.data.event.payload.NewPostFollowingEvent;
 import com.vulinh.data.mapper.EventMapper;
 import com.vulinh.data.repository.NewPostFollowingRepository;
 import com.vulinh.utils.Validators;
-import io.micrometer.common.lang.NonNull;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
 @Service

@@ -9,7 +9,7 @@ import com.vulinh.data.mapper.EventMapper;
 import com.vulinh.data.repository.NewPostRepository;
 import com.vulinh.utils.Validators;
 import lombok.RequiredArgsConstructor;
-import org.springframework.lang.NonNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
 @Service

@@ -8,7 +8,7 @@ import com.vulinh.data.exception.ValidationException;
 import com.vulinh.data.repository.BaseEventRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.ObjectUtils;
-import org.springframework.lang.NonNull;
+import org.jspecify.annotations.NonNull;
 
 @Slf4j
 public abstract class BaseEventService<T, E extends BaseEvent<I>, I extends Serializable> {
@@ -35,14 +35,11 @@ public abstract class BaseEventService<T, E extends BaseEvent<I>, I extends Seri
 
   protected abstract void ensureValidData(@NonNull T data);
 
-  @NonNull
-  protected abstract I getEntityId(@NonNull EventMessageWrapper<T> event);
+  protected abstract @NonNull I getEntityId(@NonNull EventMessageWrapper<T> event);
 
-  @NonNull
-  protected abstract BaseEventRepository<E, I> getRepository();
+  protected abstract @NonNull BaseEventRepository<E, I> getRepository();
 
-  @NonNull
-  protected abstract E toEntity(@NonNull EventMessageWrapper<T> event);
+  protected abstract @NonNull E toEntity(@NonNull EventMessageWrapper<T> event);
 
   private void ensureValidPayload(@NonNull EventMessageWrapper<T> event) {
     if (ObjectUtils.anyNull(event.eventId(), event.eventType(), event.timestamp(), event.data())) {
